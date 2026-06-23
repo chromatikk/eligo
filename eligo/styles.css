@@ -199,6 +199,24 @@ select { margin-left: 6px; padding: 7px; border: 1px solid #bbb; background: whi
   gap: 12px;
 }
 .key-item { display: grid; place-items: center; gap: 12px; font-size: 20px; }
+.touch-controls {
+  display: none;
+  margin-top: 22px;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.touch-control {
+  min-height: 58px;
+  border: 2px solid #cfcfcf;
+  background: #fff;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+.touch-control:active {
+  background: #f4f4f4;
+}
 .symbol { position: relative; display: inline-block; width: 48px; height: 48px; flex: 0 0 48px; background: #515151; }
 .expression-box .symbol { width: 54px; height: 54px; flex-basis: 54px; }
 .shape-1 { border-radius: 50%; }
@@ -247,16 +265,33 @@ kbd { padding: 2px 7px; border: 1px solid #bbb; border-radius: 4px; background: 
   .speed-prompt { margin-bottom: 25px; font-size: 21px; }
   .countdown-box { min-width: 140px; padding: 20px; }
   .countdown-value { font-size: 52px; }
-  .expression-grid { grid-template-columns: 1fr; gap: 12px; }
-  .expression-box { min-height: 125px; padding: 12px; gap: 5px; }
+  .expression-grid {
+    grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .expression-box {
+    min-height: 116px;
+    padding: 12px 8px;
+    gap: 4px;
+  }
   .expression-box .symbol { width: 32px; height: 32px; flex-basis: 32px; }
   .expression-box .shape-2::before, .expression-box .shape-2::after { inset: 12px 0; }
   .operator, .parenthesis { min-width: 10px; font-size: 21px; }
-  .or-label { font-size: 16px; }
+  .or-label {
+    align-self: center;
+    font-size: 14px;
+  }
   .symbol-key { padding: 10px 5px; gap: 3px; }
   .symbol { width: 26px; height: 26px; flex-basis: 26px; }
   .shape-2::before, .shape-2::after { inset: 10px 0; }
   .key-item { gap: 7px; font-size: 15px; }
   .keyboard-hint { display: none; }
+  .touch-controls {
+    display: grid;
+    position: sticky;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding-top: 8px;
+    background: linear-gradient(to top, #fff 75%, rgba(255, 255, 255, 0));
+  }
   .result-grid { grid-template-columns: 1fr; }
 }

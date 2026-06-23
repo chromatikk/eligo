@@ -1004,6 +1004,8 @@ $("#restartSpeedButton").addEventListener("click", startSpeedTraining);
 $("#speedIntroButton").addEventListener("click", () => setMode("speed"));
 $("#leftExpression").addEventListener("click", () => selectSpeedSide("left"));
 $("#rightExpression").addEventListener("click", () => selectSpeedSide("right"));
+$("#touchLeftButton").addEventListener("click", () => selectSpeedSide("left"));
+$("#touchRightButton").addEventListener("click", () => selectSpeedSide("right"));
 document.addEventListener("keydown", event => {
   if (activeMode !== "speed" || !speedState.running) return;
   if (event.key === "ArrowLeft") {
