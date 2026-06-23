@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e32636">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Eligo Trainer">
+  <title>Eligo-Übungstrainer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="timer" id="timer" aria-live="polite">01:30</div>
+      <div class="topbar-right">
+        <span id="progressText">1 / 50</span>
+        <div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" aria-label="Übungsmodus">
+      <button class="mode-tab active" id="logicModeButton" type="button">Schlussfolgerungen</button>
+      <button class="mode-tab" id="speedModeButton" type="button">Verarbeitungsgeschwindigkeit</button>
+    </nav>
+
+    <nav class="toolbar" id="logicToolbar" aria-label="Übungseinstellungen">
+      <div class="brand">Schlussfolgerungen</div>
+      <label>Zeit je Aufgabe
+        <select id="durationSelect">
+          <option value="90">1:30 Minuten</option>
+          <option value="60">60 Sekunden</option>
+          <option value="30">30 Sekunden</option>
+          <option value="0">Unbegrenzt</option>
+        </select>
+      </label>
+      <button class="secondary" id="shuffleButton" type="button" hidden>Neu mischen</button>
+      <button class="secondary" id="statsButton" type="button" hidden>Auswertung</button>
+    </nav>
+
+    <section class="speed-intro" id="logicIntro">
+      <div class="speed-copy">
+        <div class="category">Schlussfolgerungen</div>
+        <h1>Logische Aussagen beurteilen</h1>
+        <p>Sie erhalten eine kurze Ausgangssituation und beurteilen anschließend, ob die Aussage <strong>richtig</strong>, <strong>unbestimmt</strong> oder <strong>falsch</strong> ist.</p>
+        <p>Nach jeder Antwort sehen Sie die richtige Lösung und eine Begründung. Die gewählte Aufgabenzeit gilt jeweils für eine einzelne Frage.</p>
+        <p class="mobile-note">iPhone: In Safari öffnen und über <strong>Teilen → Zum Home-Bildschirm</strong> ablegen. Danach können Sie wie in einer App trainieren.</p>
+        <button class="primary" id="startLogicButton" type="button">Logiktraining starten</button>
+      </div>
+    </section>
+
+    <section class="question-card" id="questionView" hidden>
+      <div class="category" id="category"></div>
+      <p class="scenario" id="scenario"></p>
+      <p class="instruction">Beurteilen Sie die Aussage in Bezug auf die vorliegenden Informationen.</p>
+      <p class="claim" id="claim"></p>
+
+      <div class="answers" role="group" aria-label="Antwortmöglichkeiten">
+        <button data-answer="richtig" type="button">richtig</button>
+        <button data-answer="unbestimmt" type="button">unbestimmt</button>
+        <button data-answer="falsch" type="button">falsch</button>
+      </div>
+
+      <aside class="feedback" id="feedback" hidden>
+        <div class="feedback-heading" id="feedbackHeading"></div>
+        <p id="reasoning"></p>
+      </aside>
+
+      <div class="navigation">
+        <button class="secondary" id="previousButton" type="button">Zurück</button>
+        <button class="primary" id="nextButton" type="button">Weiter</button>
+      </div>
+    </section>
+
+    <section class="results" id="resultsView" hidden>
+      <h1>Auswertung</h1>
+      <div class="score-ring" id="scoreRing"><strong id="scoreValue">0%</strong></div>
+      <p id="scoreSummary"></p>
+      <div class="result-grid">
+        <div><strong id="correctCount">0</strong><span>richtig</span></div>
+        <div><strong id="wrongCount">0</strong><span>falsch</span></div>
+        <div><strong id="openCount">50</strong><span>offen</span></div>
+      </div>
+      <button class="primary" id="continueButton" type="button">Weiter üben</button>
+      <button class="secondary" id="restartButton" type="button">Neu starten</button>
+    </section>
+
+    <section class="speed-intro" id="speedIntro" hidden>
+      <div class="speed-copy">
+        <div class="category">Verarbeitungsgeschwindigkeit</div>
+        <h1>Mit Symbolen rechnen</h1>
+        <p>In jeder Aufgabe stehen neun Symbole für die Zahlen 1 bis 9. Die Zuordnung ändert sich nach jeder Antwort.</p>
+        <p>Berechnen Sie beide Ausdrücke und wählen Sie je nach Anweisung den <strong>größeren</strong> oder <strong>kleineren</strong> Wert. Klicken Sie auf ein Feld oder verwenden Sie die Pfeiltasten.</p>
+        <p>Je nach Stufe sehen Sie ein bis drei Symbole pro Seite. Bei einer Multiplikation gilt Punktrechnung vor Strichrechnung.</p>
+        <p class="mobile-note">Auf dem iPhone funktioniert die App am besten direkt in Safari oder vom Home-Bildschirm aus.</p>
+        <label>Gesamtzeit
+          <select id="speedDurationSelect">
+            <option value="23">23 Sekunden (Originaltempo)</option>
+            <option value="45">45 Sekunden</option>
+            <option value="60">60 Sekunden</option>
+            <option value="0">Unbegrenzt</option>
+          </select>
+        </label>
+        <label>Schwierigkeitsstufe
+          <select id="speedDifficultySelect">
+            <option value="easy">Leicht – 1 Symbol je Seite</option>
+            <option value="medium" selected>Mittel – 2 Symbole je Seite</option>
+            <option value="hard">Schwer – 5 Symbole insgesamt</option>
+            <option value="expert">Sehr schwer – 6 Symbole insgesamt</option>
+          </select>
+        </label>
+        <button class="primary" id="startSpeedButton" type="button">Training starten</button>
+      </div>
+    </section>
+
+    <section class="speed-game" id="speedGame" hidden>
+      <div class="countdown-overlay" id="speedCountdown" hidden>
+        <div class="countdown-box">
+          <div class="countdown-label">Start in</div>
+          <div class="countdown-value" id="speedCountdownValue">5</div>
+        </div>
+      </div>
+      <p class="speed-prompt" id="speedPrompt"></p>
+      <div class="expression-grid">
+        <button class="expression-box left" id="leftExpression" type="button" aria-label="Linken Ausdruck wählen"></button>
+        <span class="or-label">oder</span>
+        <button class="expression-box right" id="rightExpression" type="button" aria-label="Rechten Ausdruck wählen"></button>
+      </div>
+      <div class="symbol-key" id="symbolKey" aria-label="Zuordnung der Symbole zu Zahlen"></div>
+      <p class="keyboard-hint">Tastatur: <kbd>←</kbd> links wählen · <kbd>→</kbd> rechts wählen</p>
+    </section>
+
+    <section class="results" id="speedResults" hidden>
+      <h1>Geschwindigkeits-Auswertung</h1>
+      <div class="score-ring" id="speedScoreRing"><strong id="speedScoreValue">0%</strong></div>
+      <p id="speedScoreSummary"></p>
+      <div class="result-grid">
+        <div><strong id="speedCorrectCount">0</strong><span>richtig</span></div>
+        <div><strong id="speedWrongCount">0</strong><span>falsch</span></div>
+        <div><strong id="speedAverageTime">0,0 s</strong><span>Ø pro Aufgabe</span></div>
+      </div>
+      <p class="pause-note">Kurze Pause. Starten Sie die nächste Runde, sobald Sie bereit sind.</p>
+      <button class="primary" id="restartSpeedButton" type="button">Nächste Runde starten</button>
+      <button class="secondary" id="speedIntroButton" type="button">Einstellungen</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Eligo Trainer">
+  <rect width="180" height="180" rx="36" fill="#e32636"/>
+  <rect x="18" y="18" width="144" height="144" rx="28" fill="#ffffff"/>
+  <path d="M48 93c0-25 18-43 44-43 21 0 38 11 43 31H81c4 0 8 3 8 8s-4 8-8 8h55c-5 20-22 33-44 33-26 0-44-18-44-44z" fill="#e32636"/>
+  <rect x="55" y="106" width="72" height="10" rx="5" fill="#4f4f4f"/>
+  <circle cx="123" cy="65" r="8" fill="#4f4f4f"/>
+</svg>
